@@ -1,0 +1,43 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include "utils.h"
+
+using namespace std;
+
+void loginUser() {
+    string email, password, line, storedEmail, storedSalt, storedHash;
+
+    cout << "\n--- Login ---\n";
+    cout << "Enter email: ";
+    cin >> email;
+    cout << "Enter password: ";
+    cin >> password;
+
+    ifstream file("user_data.csv");
+    bool loginSuccess = false;
+
+    while (getline(file, line)) {
+        stringstream ss(line);
+        getline(ss, storedEmail, ',');
+        getline(ss, storedSalt, ',');
+        getline(ss, storedHash, ',');
+
+        if (storedEmail == email) {
+            string inputHash = hashPassword(password + storedSalt);
+            if (inputHash == storedHash) {
+                loginSuccess = true;
+                break;
+            }
+        }
+    }
+
+    file.close();
+
+    if (loginSuccess) {
+        cout << "Login successful! Redirecting to dashboard...\n";
+        showDashboard();
+    } else {
+        cout << "Invalid email or password!\n";
+    }
+}
