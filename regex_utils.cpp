@@ -1,6 +1,6 @@
 #include <regex>
 
-using namespace std;
+using namespace std; // std::regex, std::regex_match
 
 bool isValidEmail(const string &email) {
     regex pattern(R"(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)");

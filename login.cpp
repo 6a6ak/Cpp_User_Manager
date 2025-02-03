@@ -1,6 +1,6 @@
 #include <iostream>
-#include <fstream>
-#include <sstream>
+#include <fstream> // ifstream, ofstream
+#include <sstream> // stringstream
 #include "utils.h"
 
 using namespace std;
@@ -36,7 +36,7 @@ void loginUser() {
 
     if (loginSuccess) {
         cout << "Login successful! Redirecting to dashboard...\n";
-        showDashboard();
+        showDashboard(email);
     } else {
         cout << "Invalid email or password!\n";
     }
