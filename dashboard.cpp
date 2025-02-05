@@ -32,13 +32,14 @@ User getUserInfo(const string& filePath, const string& email) {
         }
         file.close();
     } else {
-        cerr << "Unable to open file";
+        cerr << "Error: Unable to open file " << filePath << "\n";
     }
 
     return user;
 }
 
 void showDashboard(const string& email) {
+    system("CLS"); // Clear the terminal
     // Get current date and time
     time_t now = time(0);
     tm *ltm = localtime(&now);

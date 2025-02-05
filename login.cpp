@@ -8,7 +8,7 @@ using namespace std;
 void loginUser() {
     string email, password, line, storedEmail, storedSalt, storedHash;
 
-    cout << "\n--- Login ---\n";
+    cout << "\033[42m\n   --- Login ---   \033[0m\n";
     cout << "Enter email: ";
     cin >> email;
     cout << "Enter password: ";
@@ -36,6 +36,7 @@ void loginUser() {
 
     if (loginSuccess) {
         cout << "Login successful! Redirecting to dashboard...\n";
+        system("CLS"); // Clear the terminal
         showDashboard(email);
     } else {
         cout << "Invalid email or password!\n";

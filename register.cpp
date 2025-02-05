@@ -7,7 +7,7 @@ using namespace std;
 void registerUser() {
     string email, password, salt, hashedPassword;
 
-    cout << "\n--- Register User ---\n";
+    cout << "\n\033[42m   -=[ Register User ]=-   \033[0m\n";
     cout << "Enter email: ";
     cin >> email;
 
