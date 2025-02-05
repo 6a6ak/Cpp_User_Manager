@@ -1,13 +1,11 @@
-CXX=g++
-CXXFLAGS=-Wall -std=c++11
-LIBS=-lssl -lcrypto
+PROG = cpp_usermanager.exe
 SRC=main.cpp register.cpp login.cpp dashboard.cpp hash.cpp regex_utils.cpp generate_salt.cpp utils.cpp
-OBJ=$(SRC:.cpp=.o)
+CFLAGS = -g -std=c++17
+CC=g++
 TARGET=cpp_usermanager
 all:$(TARGET)
-$(TARGET):$(OBJ)
-	g++ $(CXXFLAGS) -o $(TARGET) $(OBJ) $(LIBS)
-%.o:%.cpp
-	g++ $(CXXFLAGS) -c $< -o $@
+$(PROG): $(SRC)
+	$(CC) -o $@ $(CFLAGS) $(LDFLAGS) $(SRC)  $(LIBS) 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f $(PROG)
+.PHONY: all clean
