@@ -76,3 +76,8 @@ bool isValidPassword(const string &password) {
 ```
 - Only valid emails are accepted, reducing fake account creation.
 - Strong passwords are enforced, preventing brute-force attacks.
+
+
+
+### License
+- This project is open-source and licensed under the MIT License.
