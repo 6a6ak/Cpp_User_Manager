@@ -45,6 +45,7 @@ string hashPassword(const string &password) {
     }
     return ss.str();
 }
+```
 ### 2.Salt Generation
 
 Salt is generated in generate_salt.cpp using a cryptographic random number generator.
