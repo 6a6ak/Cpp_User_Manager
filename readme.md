@@ -4,6 +4,22 @@
 
 This project is a **secure user management system** implemented in C++. It allows users to **register, log in, and access a dashboard**, ensuring **strong security** measures like password hashing and input validation.
 
+## Terminal preview
+
+These images show a local run with a fictional account.
+
+**Main menu**
+
+![Main menu with registration, login, and exit options](docs/screenshots/menu.png)
+
+**Registration**
+
+![Successful registration with a fictional email address](docs/screenshots/registration.png)
+
+**Dashboard**
+
+![Dashboard after signing in with the fictional account](docs/screenshots/dashboard.png)
+
 ## Features
 
 - **User Registration**
